@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SEOJUN OS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <!-- 1) Boot screen -->
+  <div class="boot" id="boot" role="button" tabindex="0" aria-label="Start SEOJUN OS">
+    <div class="boot-inner">
+      <img src="./assets/logo-sj.png" alt="SEOJUN OS logo" class="boot-logo" />
+      <div class="boot-title">SEOJUN OS</div>
+      <button class="boot-start" id="bootStart" type="button">Start</button>
+      <div class="boot-hint">or press Enter</div>
+    </div>
+  </div>
+
+  <!-- 2) Desktop -->
+  <main class="os" id="os" aria-hidden="true">
+    <header class="menubar" aria-label="Menu bar">
+      <div class="menu-left">
+        <img src="./assets/logo-sj.png" alt="SEOJUN logo" class="nav-logo" />
+        <span class="menu-app">SEOJUN OS</span>
+      </div>
+      <div class="menu-right" id="clock">--:--</div>
+    </header>
+
+    <section class="desktop" id="desktop" aria-label="Desktop">
+      <div class="wallpaper" aria-hidden="true"></div>
+
+      <!-- Desktop icons -->
+      <nav class="icons" aria-label="Desktop icons">
+        <button class="icon" data-open="about">
+          <span class="ico" aria-hidden="true">📁</span>
+          <span class="label">About Me</span>
+        </button>
+        <button class="icon" data-open="projects">
+          <span class="ico" aria-hidden="true">📁</span>
+          <span class="label">Projects</span>
+        </button>
+        <button class="icon" data-open="growth">
+          <span class="ico" aria-hidden="true">📁</span>
+          <span class="label">Growth Journey</span>
+        </button>
+        <button class="icon" data-open="goal">
+          <span class="ico" aria-hidden="true">📁</span>
+          <span class="label">Future Goal</span>
+        </button>
+        <button class="icon" data-open="contact">
+          <span class="ico" aria-hidden="true">📁</span>
+          <span class="label">Contact</span>
+        </button>
+      </nav>
+
+      <!-- Windows layer -->
+      <section class="windows" id="windows" aria-label="Windows"></section>
+
+      <!-- Dock -->
+      <footer class="dock" aria-label="Dock">
+        <button class="dock-item" data-open="about" aria-label="Open About">
+          <span class="dock-glyph">👤</span>
+        </button>
+        <button class="dock-item" data-open="projects" aria-label="Open Projects">
+          <span class="dock-glyph">🗂️</span>
+        </button>
+        <button class="dock-item" data-open="growth" aria-label="Open Growth">
+          <span class="dock-glyph">📈</span>
+        </button>
+        <button class="dock-item" data-open="goal" aria-label="Open Goal">
+          <span class="dock-glyph">📝</span>
+        </button>
+        <button class="dock-item" data-open="contact" aria-label="Open Contact">
+          <span class="dock-glyph">✉️</span>
+        </button>
+      </footer>
+    </section>
+
+    <!-- Templates (cloned by JS into .windows) -->
+    <template id="tpl-about">
+      <div class="window" data-win="about" style="--x:70; --y:90; --w:520; --h:420;">
+        <div class="titlebar" data-drag>
+          <div class="traffic">
+            <button class="tbtn close" data-action="close" aria-label="Close"></button>
+            <button class="tbtn min" data-action="min" aria-label="Minimize"></button>
+            <button class="tbtn zoom" data-action="zoom" aria-label="Zoom"></button>
+          </div>
+          <div class="title">About Me</div>
+        </div>
+        <div class="content">
+          <div class="pad">
+            <div class="h">서준</div>
+            <div class="sub">한성대학교 2학년</div>
+            <p>
+              새로운 아이디어를 떠올리고 그것을 구체적인 결과물로 발전시키는 과정에서 가장 큰 즐거움을 느낍니다.
+              콘텐츠 기획, 영상 제작, AI 워크플로우 설계에 관심이 많습니다.
+            </p>
+            <div class="chips">
+              <span class="chip">기획</span>
+              <span class="chip">제작</span>
+              <span class="chip">AI 워크플로우</span>
+              <span class="chip">콘텐츠</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </template>
+
+    <template id="tpl-projects">
+      <div class="window" data-win="projects" style="--x:420; --y:140; --w:760; --h:520;">
+        <div class="titlebar" data-drag>
+          <div class="traffic">
+            <button class="tbtn close" data-action="close" aria-label="Close"></button>
+            <button class="tbtn min" data-action="min" aria-label="Minimize"></button>
+            <button class="tbtn zoom" data-action="zoom" aria-label="Zoom"></button>
+          </div>
+          <div class="title">Projects</div>
+        </div>
+        <div class="content">
+          <div class="pad">
+            <div class="proj-grid">
+              <article class="proj">
+                <div class="ph">Playlist Content Project</div>
+                <div class="pd">유튜브 채널 기획/운영 + MoodMix 앱 제작</div>
+                <div class="img-col">
+                  <button class="imgbtn" data-full="./images/youtube-channel.png" data-alt="YouTube channel">
+                    <img src="./images/youtube-channel.png" alt="YouTube channel preview">
+                  </button>
+                  <button class="imgbtn" data-full="./images/moodmix-app.png" data-alt="MoodMix app">
+                    <img src="./images/moodmix-app.png" alt="MoodMix app preview">
+                  </button>
+                </div>
+              </article>
+
+              <article class="proj">
+                <div class="ph">Mermaid Strategy Analysis</div>
+                <div class="pd">SWOT/사례 비교 기반 개선 전략 제안</div>
+                <div class="img-grid">
+                  <button class="imgbtn" data-full="./images/mermaid-cover.jpg" data-alt="cover">
+                    <img src="./images/mermaid-cover.jpg" alt="cover">
+                  </button>
+                  <button class="imgbtn" data-full="./images/mermaid-swot.jpg" data-alt="swot">
+                    <img src="./images/mermaid-swot.jpg" alt="swot">
+                  </button>
+                  <button class="imgbtn" data-full="./images/mermaid-compare.jpg" data-alt="compare">
+                    <img src="./images/mermaid-compare.jpg" alt="compare">
+                  </button>
+                  <button class="imgbtn" data-full="./images/mermaid-solution.jpg" data-alt="solution">
+                    <img src="./images/mermaid-solution.jpg" alt="solution">
+                  </button>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </template>
+
+    <template id="tpl-growth">
+      <div class="window" data-win="growth" style="--x:260; --y:220; --w:700; --h:480;">
+        <div class="titlebar" data-drag>
+          <div class="traffic">
+            <button class="tbtn close" data-action="close" aria-label="Close"></button>
+            <button class="tbtn min" data-action="min" aria-label="Minimize"></button>
+            <button class="tbtn zoom" data-action="zoom" aria-label="Zoom"></button>
+          </div>
+          <div class="title">Growth Journey</div>
+        </div>
+        <div class="content">
+          <div class="pad">
+            <div class="metric-row">
+              <div class="m">
+                <div class="ml">1학년 1학기</div>
+                <div class="mv">GPA —</div>
+              </div>
+              <div class="m highlight">
+                <div class="ml">1학년 2학기</div>
+                <div class="mv">GPA 4.14</div>
+              </div>
+            </div>
+            <p class="small">
+              기대에 미치지 못했던 성적 이후, 학습 루틴을 재정비하고 목표 중심으로 개선하며 성장을 만들었습니다.
+            </p>
+            <button class="imgbtn wide" data-full="./images/grade-growth.png" data-alt="GPA growth">
+              <img src="./images/grade-growth.png" alt="GPA growth chart">
+            </button>
+          </div>
+        </div>
+      </div>
+    </template>
+
+    <template id="tpl-goal">
+      <div class="window" data-win="goal" style="--x:860; --y:240; --w:460; --h:340;">
+        <div class="titlebar" data-drag>
+          <div class="traffic">
+            <button class="tbtn close" data-action="close" aria-label="Close"></button>
+            <button class="tbtn min" data-action="min" aria-label="Minimize"></button>
+            <button class="tbtn zoom" data-action="zoom" aria-label="Zoom"></button>
+          </div>
+          <div class="title">Future Goal</div>
+        </div>
+        <div class="content">
+          <div class="pad">
+            <div class="note">
+              앞으로도 다양한 경험을 통해 기획력과 실행력을 더욱 키우며,
+              제가 가진 상상과 아이디어를 사람들에게 의미 있는 결과물로 전달하는 창의적인 기획자가 되고 싶습니다.
+            </div>
+            <div class="rule">Workspace Rule: 아이디어는 기록하고 실행은 빠르게</div>
+          </div>
+        </div>
+      </div>
+    </template>
+
+    <template id="tpl-contact">
+      <div class="window" data-win="contact" style="--x:560; --y:260; --w:520; --h:320;">
+        <div class="titlebar" data-drag>
+          <div class="traffic">
+            <button class="tbtn close" data-action="close" aria-label="Close"></button>
+            <button class="tbtn min" data-action="min" aria-label="Minimize"></button>
+            <button class="tbtn zoom" data-action="zoom" aria-label="Zoom"></button>
+          </div>
+          <div class="title">Contact</div>
+        </div>
+        <div class="content">
+          <div class="pad">
+            <p class="small">연락처는 아래 항목을 원하는 대로 채워 넣어 사용하세요.</p>
+            <div class="contact-list">
+              <div><span class="k">Email</span><span class="v">your@email.com</span></div>
+              <div><span class="k">Instagram</span><span class="v">@yourhandle</span></div>
+              <div><span class="k">GitHub</span><span class="v">github.com/yourname</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </template>
+
+    <!-- shared lightbox -->
+    <div class="lightbox" id="lightbox" aria-hidden="true">
+      <button class="lightbox-close" id="lightboxClose" aria-label="close">×</button>
+      <img id="lightboxImage" src="" alt="expanded">
+    </div>
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+</html>
